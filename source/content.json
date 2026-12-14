@@ -93,10 +93,12 @@
   "recapBody": "公演の数、よく会った出演者、なじみの会場、そしてすべての現場。ページをめくるように、その年を振り返ります。",
   "recapMock": [
    "1年の振り返り",
-   "この年の現場",
+   "この一年で参戦したのは",
    "公演",
-   "なじみの会場",
-   "会場"
+   "参戦日 4 日 · 会場 3 か所",
+   "いちばん忙しかった月",
+   "9月",
+   "2公演"
   ],
   "dedication": "好きなものに会いに行く、あなたへ。",
   "recapAlt": "年間ふりかえりの画面（デモ）",
@@ -118,7 +120,7 @@
   "ticketAlt": "まちの年間の半券（デモ表示）",
   "ipadKicker": "iPhone & iPad",
   "ipadTitle": "iPad でも、\nゆったりと。",
-  "ipadBody": "大きな画面に合わせたレイアウトで、カレンダーも足跡も広々と。上部のタブから、いつでも切り替えられます。",
+  "ipadBody": "大きな画面に合わせたレイアウトで、カレンダーも足跡も広々と。サイドバーから、いつでも切り替えられます。",
   "join": "TestFlight で試す"
  },
  "zh-Hans": {
@@ -215,10 +217,12 @@
   "recapBody": "去了几场现场、见面最多的出演者、熟悉的会场，最后是每一场演出的片尾名单。像翻页一样，重温这一年。",
   "recapMock": [
    "年度回顾",
-   "这一年的现场",
+   "这一年，你去了",
    "场现场",
-   "熟悉的会场",
-   "个会场"
+   "4 个参战日 · 3 个会场",
+   "最忙的月份",
+   "9月",
+   "2 场"
   ],
   "dedication": "致想见就去见的你。",
   "recapAlt": "年度回顾画面（演示）",
@@ -240,7 +244,7 @@
   "ticketAlt": "まち年度票根（演示）",
   "ipadKicker": "iPhone & iPad",
   "ipadTitle": "在 iPad 上，\n更舒展。",
-  "ipadBody": "为大屏幕重新排布的界面，日历和足迹都更开阔。顶部的标签栏，随时切换。",
+  "ipadBody": "为大屏幕重新排布的界面，日历和足迹都更开阔。侧边栏随时切换。",
   "join": "加入 TestFlight"
  },
  "en": {
@@ -337,10 +341,12 @@
   "recapBody": "How many shows, the artists you saw most, the venues you kept returning to, and every live in a closing roll. Tap through the year like a story.",
   "recapMock": [
    "Year in review",
-   "This year's events",
+   "This year, you went to",
    "lives",
-   "Familiar venues",
-   "venues"
+   "4 live days · 3 venues",
+   "Busiest Month",
+   "Sep",
+   "2 events"
   ],
   "dedication": "Thanks for showing up for what you love.",
   "recapAlt": "Year in review screen (demo)",
@@ -362,7 +368,7 @@
   "ticketAlt": "machi annual ticket stub (demo)",
   "ipadKicker": "iPhone & iPad",
   "ipadTitle": "Room to spread out\non iPad.",
-  "ipadBody": "Layouts made for the larger screen give the calendar and your memories room to breathe. Switch sections from the tab bar at the top.",
+  "ipadBody": "Layouts made for the larger screen give the calendar and your memories room to breathe. Switch sections from the sidebar.",
   "join": "Join TestFlight"
  },
  "zh-Hant-TW": {
@@ -459,10 +465,12 @@
   "recapBody": "去了幾場現場、見面最多的出演者、熟悉的場地，最後是每一場演出的片尾名單。像翻頁一樣，重溫這一年。",
   "recapMock": [
    "年度回顧",
-   "這一年的現場",
+   "這一年，你去了",
    "場現場",
-   "熟悉的會場",
-   "個會場"
+   "4 個參戰日 · 3 個會場",
+   "最忙的月份",
+   "9月",
+   "2 場"
   ],
   "dedication": "致想見就去見的你。",
   "recapAlt": "年度回顧畫面（示範）",
@@ -484,7 +492,7 @@
   "ticketAlt": "まち年度票根（示範）",
   "ipadKicker": "iPhone & iPad",
   "ipadTitle": "在 iPad 上，\n更舒展。",
-  "ipadBody": "為大螢幕重新編排的介面，月曆和足跡都更開闊。頂部的標籤列，隨時切換。",
+  "ipadBody": "為大螢幕重新編排的介面，月曆和足跡都更開闊。側邊欄隨時切換。",
   "join": "加入 TestFlight"
  },
  "zh-Hant-HK": {
@@ -581,10 +589,12 @@
   "recapBody": "去了幾場現場、見面最多的出演者、熟悉的場地，最後是每一場演出的片尾名單。像翻頁一樣，重溫這一年。",
   "recapMock": [
    "年度回顧",
-   "這一年的現場",
+   "這一年，你去了",
    "場現場",
-   "熟悉的會場",
-   "個會場"
+   "4 個參戰日 · 3 個會場",
+   "最忙的月份",
+   "9月",
+   "2 場"
   ],
   "dedication": "致想見就去見的你。",
   "recapAlt": "年度回顧畫面（示範）",
@@ -606,7 +616,7 @@
   "ticketAlt": "まち年度票根（示範）",
   "ipadKicker": "iPhone & iPad",
   "ipadTitle": "在 iPad 上，\n更舒展。",
-  "ipadBody": "為大屏幕重新編排的介面，月曆和足跡都更開闊。頂部的標籤列，隨時切換。",
+  "ipadBody": "為大屏幕重新編排的介面，月曆和足跡都更開闊。側邊欄隨時切換。",
   "join": "加入 TestFlight"
  }
 }

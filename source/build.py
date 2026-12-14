@@ -15,9 +15,11 @@ SUPPORT = 'https://github.com/Akisui/machi-web/issues'
 LANGS = {'ja': '日本語', 'zh-Hans': '简体中文', 'zh-Hant-TW': '正體中文（台灣）', 'zh-Hant-HK': '繁體中文（香港）', 'en': 'English'}
 SCREENS = ['calendar', 'wallet', 'archive', 'search']
 
-# Demo figures shared by the year-in-review and ticket illustrations (match the screenshots' 2025).
-YEAR, LIVES, DAYS, VENUES, ARTISTS = 2025, 8, 8, 5, 4
-MONTHLY = [0, 0, 1, 0, 1, 0, 2, 1, 2, 0, 0, 1]
+# Demo figures for the year-in-review and ticket illustrations: the demo library's 2026,
+# as the app shows it on 2026-12-15.
+YEAR, LIVES, DAYS, VENUES, ARTISTS = 2026, 4, 4, 3, 9
+MONTHLY = [0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 1]
+DATES, ISSUED = '05.02–12.02', '2026.12.15'
 SERIAL = f'No.{YEAR}-{LIVES:03d}-{DAYS:03d}'
 
 ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -53,7 +55,7 @@ def barcode():
 
 def phone(src, alt, cls='', eager=False):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<div class="device phone {cls}"><img src="{src}" width="1320" height="2868" alt="{esc(alt)}" '
+    return (f'<div class="device phone {cls}"><img src="{src}" width="880" height="1912" alt="{esc(alt)}" '
             f'{load} decoding="async"></div>')
 
 
@@ -80,25 +82,27 @@ def build(lang, root=False):
         f'{phone(shot(i), alt(i), "tour-inline")}</article>'
         for i, (t, b, f) in enumerate(tour_copy))
     stage = ''.join(
-        f'<img src="{shot(i)}" width="1320" height="2868" alt="{esc(alt(i))}" loading="lazy" decoding="async" '
+        f'<img src="{shot(i)}" width="880" height="1912" alt="{esc(alt(i))}" loading="lazy" decoding="async" '
         f'data-shot="{i}"{" class=on" if i == 0 else " aria-hidden=true"}>' for i in range(4))
     dots = ''.join(f'<i{" class=on" if i == 0 else ""}></i>' for i in range(4))
 
     # Year in review: a few story pages, drawn the way the app draws them.
     m = c['recapMock']
     peak = max(MONTHLY)
-    bars = ''.join(f'<i style="--h:{max(v / peak, .06):.2f}"></i>' for v in MONTHLY)
+    bars = ''.join(f'<span><i style="--h:{max(v / peak, .05):.2f}"{" class=peak" if v == peak else ""}></i><em>{i + 1}</em></span>'
+                   for i, v in enumerate(MONTHLY))
     pages = [
-        f'<p class="r-label">{esc(m[0])}</p><p class="r-year">{YEAR}</p>',
-        f'<p class="r-label">{esc(m[1])}</p><p class="r-count">{LIVES}<small>{esc(m[2])}</small></p><div class="r-bars">{bars}</div>',
-        f'<p class="r-label">{esc(m[3])}</p><p class="r-count">{VENUES}<small>{esc(m[4])}</small></p>',
+        f'<p class="r-year">{YEAR}</p><p class="r-label">{esc(m[0])}</p>',
+        f'<p class="r-label">{esc(m[1])}</p><p class="r-count">{LIVES}</p><p class="r-unit">{esc(m[2])}</p><p class="r-sub">{esc(m[3])}</p>',
+        f'<p class="r-label">{esc(m[4])}</p><p class="r-peak">{esc(m[5])}</p><p class="r-sub">{esc(m[6])}</p><div class="r-bars">{bars}</div>',
         f'<p class="r-closing">{esc(c["dedication"])}</p><p class="r-sign">まち · {YEAR}</p>',
     ]
     story = ''.join(f'<div class="r-page{" on" if i == 0 else ""}">{p}</div>' for i, p in enumerate(pages))
     segments = ''.join('<i><b></b></i>' for _ in pages)
 
     # Annual ticket: holder's copy above the perforation, tear-off stub below.
-    months = ''.join(f'<i style="--h:{max(v / peak, .07):.2f}"{" class=zero" if v == 0 else ""}></i>' for v in MONTHLY)
+    months = ''.join(f'<span{" class=zero" if v == 0 else ""}><b>{v}</b><i style="--h:{max(v / peak, .06):.2f}"></i><em>{i + 1}</em></span>'
+                     for i, v in enumerate(MONTHLY))
     points = ''.join(f'<li><b>{esc(t)}</b><span>{esc(d)}</span></li>' for t, d in c['stubPoints'])
 
     sync_rows = ''.join(f'<li><span class="tick">{CHECK}</span>{esc(x)}</li>' for x in c['syncPills'])
@@ -178,13 +182,13 @@ def build(lang, root=False):
 <div class="t-face"><p class="t-top"><span>まち · LIVE ARCHIVE</span><span class="mono">{SERIAL}</span></p><p class="t-year">{YEAR}</p><p class="t-lives">{LIVES}<small>LIVES</small></p></div>
 <div class="t-body">
 <div class="t-fields"><p><small>DAYS</small>{DAYS}</p><p><small>VENUES</small>{VENUES}</p><p><small>ARTISTS</small>{ARTISTS}</p></div>
-<p class="t-cap">MONTHLY</p><div class="t-months">{months}</div><p class="t-monthnums"><span>1</span><span>6</span><span>12</span></p>
+<p class="t-cap">MONTHLY</p><div class="t-months">{months}</div>
 <p class="t-dedication">{esc(c['dedication'])}</p>
-<p class="t-print"><span>ISSUED {YEAR}.12.31</span><span>KEEP THIS PART</span></p>
+<p class="t-print"><span>ISSUED {ISSUED}</span><span>KEEP THIS PART</span></p>
 </div></div>
 <div class="t-stub" aria-hidden="true"><span class="t-admit">ADMIT ONE</span>
 <div class="t-stubbody"><p class="t-top"><span>まち · LIVE ARCHIVE</span><span class="mono">{SERIAL}</span></p><p class="t-period">{YEAR}</p>
-<div class="t-seats"><p><small>DATE</small>03.15–12.21</p><p><small>VENUES</small>{VENUES}</p><p class="fill"><small>LIVES</small>{LIVES}</p></div></div>{barcode()}</div>
+<div class="t-seats"><p><small>DATE</small>{DATES}</p><p><small>VENUES</small>{VENUES}</p><p class="fill"><small>LIVES</small>{LIVES}</p></div></div>{barcode()}</div>
 </div></div>
 <div class="stub-copy reveal"><p class="kicker">{esc(c['stubKicker'])}</p><h2>{lines(c['stubTitle'])}</h2><p class="body">{esc(c['stubBody'])}</p><ol class="stub-points">{points}</ol></div>
 </div></section>
