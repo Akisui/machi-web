@@ -8,3 +8,4 @@
 .hero-stage{min-width:0}
 @media(max-width:760px){.hero-stage{overflow:clip;padding-inline:12px;margin-inline:-12px;width:calc(100% + 24px)}.stage-arch{inset:55px 14px 96px}.ticket-stamp{right:8px}.stage-label{left:12px}}
 .brand img,.download-section .brand-large{height:auto;aspect-ratio:1;object-fit:contain;flex-shrink:0}
+.button[aria-disabled],.nav-cta[aria-disabled]{cursor:default}

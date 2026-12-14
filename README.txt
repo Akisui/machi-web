@@ -1,7 +1,6 @@
 まち / machi — product website
 
 Public site: https://akisui.github.io/machi-web/
-TestFlight: https://testflight.apple.com/join/vRaaadNM
 Support: https://github.com/Akisui/machi-web/issues
 
 Static HTML, CSS and JavaScript. No framework, external font, analytics or build dependency.
