@@ -1,37 +1,242 @@
-import json,pathlib,html
-R=pathlib.Path(__file__).resolve().parent.parent
-C=json.loads((R/'source/content.json').read_text())
-BASE='https://akisui.github.io/machi-web/'
-icon='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-langs={'ja':'日本語','zh-Hans':'简体中文','zh-Hant-TW':'正體中文（台灣）','zh-Hant-HK':'繁體中文（香港）','en':'English'}
-def esc(s):return html.escape(s)
-def lines(s):return esc(s).replace('\n','<br>')
-def build(lang,root=False):
- c=C[lang];a='assets/' if root else '../assets/'
- def phone(n,extra=''):
-  names=['calendar','wallet','archive','search']
-  return f'<div class="phone {extra}"><img src="{a}screens/{lang}-{n:02d}-{names[n-1]}.jpg" width="1320" height="2868" alt="{esc(c[photoAlt]) if False else esc(c["photoAlt"])} — {esc(c["tabs"][n-1])}" loading="lazy" decoding="async"></div>'
- def button():return f'<a class="button" aria-disabled="true">{esc(c["join"])} {icon}</a>'
- switch=''.join(f'<option value="{k}" {"selected" if k==lang else ""}>{v}</option>' for k,v in langs.items())
- tabs=''.join(f'<button type="button" role="tab" id="screen-tab-{i}" aria-selected="{str(i==0).lower()}" aria-controls="screen-view" tabindex="{0 if i==0 else -1}" data-screen="{i+1:02d}-{n}">{esc(c["tabs"][i])}</button>' for i,n in enumerate(['calendar','wallet','archive','search']))
- faq=''.join(f'<details><summary>{esc(q)}</summary><p>{esc(ans)}</p></details>' for q,ans in c['faq'])
- steps=''.join(f'<div class="step"><span class="step-num">0{i+1}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i,(t,d) in enumerate(c['steps']))
- alternates=''.join(f'<link rel="alternate" hreflang="{k}" href="{BASE}{k}/">' for k in langs)
- redirect='''<script>(function(){var s;try{s=localStorage.getItem('machi-site-language')}catch(e){}var all=['ja','zh-Hans','zh-Hant-TW','zh-Hant-HK','en'];var n=(navigator.language||'ja').toLowerCase();var l=all.includes(s)?s:n.startsWith('zh')?(n.includes('hk')||n.includes('mo')?'zh-Hant-HK':n.includes('tw')||n.includes('hant')?'zh-Hant-TW':'zh-Hans'):n.startsWith('en')?'en':'ja';location.replace('./'+l+'/'+location.hash)})();</script>''' if root else ''
- page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9f6"><title>{esc(c['title'])}</title><meta name="description" content="{esc(c['description'])}"><link rel="icon" href="{a}icon.png"><link rel="apple-touch-icon" href="{a}icon.png"><link rel="canonical" href="{BASE}{lang}/">{alternates}<link rel="alternate" hreflang="x-default" href="{BASE}"><meta property="og:type" content="website"><meta property="og:title" content="{esc(c['title'])}"><meta property="og:description" content="{esc(c['description'])}"><meta property="og:url" content="{BASE}{lang}/"><meta property="og:image" content="{BASE}assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="{a}style.css">{redirect}<script defer src="{a}site.js"></script><script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'SoftwareApplication','name':'まち','alternateName':'machi','operatingSystem':'iOS 17.0 or later','applicationCategory':'LifestyleApplication','description':c['description'],'url':BASE+lang+'/','softwareVersion':'1.0'},ensure_ascii=False)}</script></head>
-<body data-language="{lang}" data-assets="{a}"><a class="skip" href="#main">{esc(c['skip'])}</a>
-<header class="site-header"><div class="wrap nav"><a class="brand" href="#main" aria-label="まち / machi"><img src="{a}icon.png" width="44" height="44" alt=""><b>まち<span>machi</span></b></a><nav class="nav-right" aria-label="Navigation"><a class="nav-link" href="#features">{esc(c['nav'][0])}</a><a class="nav-link" href="#support">{esc(c['nav'][1])}</a><label class="lang-wrap"><select id="language" aria-label="{esc(c['language'])}">{switch}</select></label><a class="nav-cta" aria-disabled="true">TestFlight ↗</a></nav></div></header>
-<main id="main"><section class="wrap hero"><div class="hero-copy"><div class="eyebrow">{esc(c['eyebrow'])}</div><h1><span>{esc(c['hero'][0])}</span><span>{esc(c['hero'][1])}</span></h1><p class="hero-description">{esc(c['intro'])}</p><div class="actions">{button()}<a class="text-link" href="#features">{esc(c['explore'])} <span aria-hidden="true">↓</span></a></div><p class="compat">{esc(c['compat'])}</p></div>
-<div class="hero-stage"><div class="stage-arch" aria-hidden="true"></div><div class="stage-orbit" aria-hidden="true"></div><div class="ticket-stamp" aria-hidden="true"><div class="number">まち</div><div class="stub">LIVE EVENT JOURNAL<br>NO. 001 — KEEP THIS</div></div><div class="stage-label" aria-hidden="true"><span>まち v1.0</span>Ready Steady Go!</div><div class="phone" role="tabpanel" id="screen-view" aria-labelledby="screen-tab-0"><img id="hero-screen" src="{a}screens/{lang}-01-calendar.jpg" width="1320" height="2868" alt="{esc(c['photoAlt'])} — {esc(c['tabs'][0])}" fetchpriority="high"></div><div class="screen-tabs" role="tablist" aria-label="{esc(c['nav'][0])}">{tabs}</div><p class="screen-caption" id="screen-caption" aria-live="polite">{esc(c['caps'][0])}</p><p class="demo-note">{esc(c['demo'])}</p></div></section>
-<div class="ribbon"><div class="wrap ribbon-inner"><span>LIVE EVENT JOURNAL</span><span class="dot"></span><span>まち — machi</span><span class="dot extra"></span><span class="extra">PLANS / TICKETS / MEMORIES</span><span class="dot"></span><span>v1.0 · Ready Steady Go!</span></div></div>
-<section class="wrap" id="features"><div class="section-head reveal"><div class="eyebrow">{c['sectionKicker']}</div><h2>{lines(c['sectionTitle'])}</h2></div><div class="feature-grid"><article class="feature feature-calendar reveal"><span class="index">01 / {esc(c['tabs'][0])}</span><h2>{lines(c['calendarTitle'])}</h2><p>{esc(c['calendarBody'])}</p><div class="feature-foot">{esc(c['calendarFoot'])}</div>{phone(1)}</article><article class="feature feature-wallet reveal"><span class="index">02 / {esc(c['tabs'][1])}</span><h2>{lines(c['walletTitle'])}</h2><p>{esc(c['walletBody'])}</p><div class="feature-foot">{esc(c['walletFoot'])}</div>{phone(2)}</article></div><article class="feature feature-archive reveal"><div><span class="index">03 / {esc(c['tabs'][2])}</span><h2>{lines(c['archiveTitle'])}</h2><p>{esc(c['archiveBody'])}</p><div class="feature-foot">{esc(c['archiveFoot'])}</div></div><div class="archive-stage">{phone(3)}</div></article><div class="two-notes"><article class="reveal"><div class="note-symbol" aria-hidden="true">✎</div><h2>{lines(c['personalTitle'])}</h2><p>{esc(c['personalBody'])}</p></article><article class="reveal"><div class="note-symbol" aria-hidden="true">↔</div><h2>{lines(c['syncTitle'])}</h2><p>{esc(c['syncBody'])}</p><div class="sync-pills">{''.join('<span>'+esc(x)+'</span>' for x in c['syncPills'])}</div></article></div></section>
-<section class="download-section" id="download"><div class="reveal"><img class="brand-large" src="{a}icon.png" width="78" height="78" alt=""><div class="eyebrow">{c['closingKicker']}</div><h2>{lines(c['closingTitle'])}</h2><p>{esc(c['closingBody'])}</p>{button()}<div class="version">{esc(c['version'])}</div></div></section>
-<section class="wrap support" id="support"><h2>{esc(c['stepsTitle'])}</h2><div class="steps">{steps}</div><div class="support-grid"><div><h2>{esc(c['supportTitle'])}</h2><div class="contact"><p>{esc(c['contact'])}</p><a href="https://github.com/Akisui/machi-web/issues">{esc(c["feedbackLink"])} ↗</a></div></div><div class="faq">{faq}</div></div></section></main><footer class="site-footer"><div class="wrap"><div class="footer-top"><span>© 2026 {esc(c['credit'])}</span><a href="https://akisui.github.io/machi-privacy/#{lang}">{esc(c['privacy'])} ↗</a></div><p class="data-note">{esc(c['dataNote'])}</p></div></footer><script type="application/json" id="screen-copy">{json.dumps({'captions':c['caps'],'alt':c['photoAlt'],'tabs':c['tabs']},ensure_ascii=False)}</script></body></html>'''
- out=R if root else R/lang;out.mkdir(exist_ok=True);(out/'index.html').write_text(page)
-for lang in C:build(lang)
-build('ja',True)
-(R/'404.html').write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>まち — 404</title><style>body{font-family:system-ui;background:#faf9f6;color:#24343d;padding:12vw}a{color:#c83c53}</style><h1>まち</h1><p>ページが見つかりません / Page not found</p><a href="/machi-web/">Home →</a></html>')
-(R/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
-(R/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+l+'/</loc></url>' for l in C)+'</urlset>')
-(R/'.nojekyll').touch()
-print('Generated five localized pages and language-aware entry.')
+"""Build the machi product site from source/content.json.
+
+Writes index.html (Japanese, with a language-aware redirect), one page per language,
+404.html, robots.txt and sitemap.xml. Run: python3 source/build.py
+"""
+import html
+import json
+import pathlib
+
+R = pathlib.Path(__file__).resolve().parent.parent
+C = json.loads((R / 'source/content.json').read_text())
+BASE = 'https://akisui.github.io/machi-web/'
+TF = 'https://testflight.apple.com/join/vRaaadNM'
+PRIVACY = 'https://akisui.github.io/machi-privacy/'
+SUPPORT = 'https://github.com/Akisui/machi-web/issues'
+LANGS = {'ja': '日本語', 'zh-Hans': '简体中文', 'zh-Hant-TW': '正體中文（台灣）', 'zh-Hant-HK': '繁體中文（香港）', 'en': 'English'}
+SCREENS = ['calendar', 'wallet', 'archive', 'search']
+
+# Demo figures shared by the year-in-review and ticket illustrations (match the screenshots' 2025).
+YEAR, LIVES, DAYS, VENUES, ARTISTS = 2025, 8, 8, 5, 4
+MONTHLY = [0, 0, 1, 0, 1, 0, 2, 1, 2, 0, 0, 1]
+SERIAL = f'No.{YEAR}-{LIVES:03d}-{DAYS:03d}'
+
+ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+CHEVRON = '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ICONS = {
+    'pen': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    'sync': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+}
+
+
+def esc(s):
+    return html.escape(s)
+
+
+def lines(s):
+    """A title with authored line breaks: each line is kept together where it can be."""
+    return ''.join(f'<span class="ln">{esc(x)}</span>' for x in s.split('\n'))
+
+
+def barcode():
+    """Bars printed from the ticket number, as the app does, so the code is the ticket's own."""
+    data = SERIAL.encode()
+    y, i, rects = 0, 0, []
+    while y < 96:
+        v = data[i % len(data)] + i * 31
+        bar, gap = v % 3 + 1, (v // 3) % 2 + 1
+        rects.append(f'<rect x="0" y="{y}" width="22" height="{min(bar, 96 - y)}"/>')
+        y += bar + gap
+        i += 1
+    return f'<svg class="barcode" viewBox="0 0 22 96" preserveAspectRatio="none" aria-hidden="true">{"".join(rects)}</svg>'
+
+
+def phone(src, alt, cls='', eager=False):
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<div class="device phone {cls}"><img src="{src}" width="1320" height="2868" alt="{esc(alt)}" '
+            f'{load} decoding="async"></div>')
+
+
+def build(lang, root=False):
+    c = C[lang]
+    a = 'assets/' if root else '../assets/'
+    shot = lambda n: f'{a}screens/{lang}-{n + 1:02d}-{SCREENS[n]}.jpg'
+    alt = lambda n: f'{c["photoAlt"]} — {c["tabs"][n]}'
+    join = f'<a class="button" href="{TF}">{esc(c["join"])}{ARROW}</a>'
+    options = ''.join(f'<option value="{k}"{" selected" if k == lang else ""}>{v}</option>' for k, v in LANGS.items())
+
+    # Feature tour: one step per tab, with the phone that follows them on wide screens.
+    tour_copy = [
+        (c['calendarTitle'], c['calendarBody'], c['calendarFoot']),
+        (c['walletTitle'], c['walletBody'], c['walletFoot']),
+        (c['archiveTitle'], c['archiveBody'], c['archiveFoot']),
+        (c['searchTitle'], c['searchBody'], c['searchFoot']),
+    ]
+    steps = ''.join(
+        f'<article class="tour-step reveal" data-step="{i}"><p class="step-tag"><span>{i + 1:02d}</span>{esc(c["tabs"][i])}</p>'
+        f'<h3>{lines(t)}</h3><p class="body">{esc(b)}</p>'
+        f'<ul class="chips">{"".join("<li>" + esc(x.strip()) + "</li>" for x in f.split("/"))}</ul>'
+        f'{phone(shot(i), alt(i), "tour-inline")}</article>'
+        for i, (t, b, f) in enumerate(tour_copy))
+    stage = ''.join(
+        f'<img src="{shot(i)}" width="1320" height="2868" alt="{esc(alt(i))}" loading="lazy" decoding="async" '
+        f'data-shot="{i}"{" class=on" if i == 0 else " aria-hidden=true"}>' for i in range(4))
+    dots = ''.join(f'<i{" class=on" if i == 0 else ""}></i>' for i in range(4))
+
+    # Year in review: a few story pages, drawn the way the app draws them.
+    m = c['recapMock']
+    peak = max(MONTHLY)
+    bars = ''.join(f'<i style="--h:{max(v / peak, .06):.2f}"></i>' for v in MONTHLY)
+    pages = [
+        f'<p class="r-label">{esc(m[0])}</p><p class="r-year">{YEAR}</p>',
+        f'<p class="r-label">{esc(m[1])}</p><p class="r-count">{LIVES}<small>{esc(m[2])}</small></p><div class="r-bars">{bars}</div>',
+        f'<p class="r-label">{esc(m[3])}</p><p class="r-count">{VENUES}<small>{esc(m[4])}</small></p>',
+        f'<p class="r-closing">{esc(c["dedication"])}</p><p class="r-sign">まち · {YEAR}</p>',
+    ]
+    story = ''.join(f'<div class="r-page{" on" if i == 0 else ""}">{p}</div>' for i, p in enumerate(pages))
+    segments = ''.join('<i><b></b></i>' for _ in pages)
+
+    # Annual ticket: holder's copy above the perforation, tear-off stub below.
+    months = ''.join(f'<i style="--h:{max(v / peak, .07):.2f}"{" class=zero" if v == 0 else ""}></i>' for v in MONTHLY)
+    points = ''.join(f'<li><b>{esc(t)}</b><span>{esc(d)}</span></li>' for t, d in c['stubPoints'])
+
+    sync_rows = ''.join(f'<li><span class="tick">{CHECK}</span>{esc(x)}</li>' for x in c['syncPills'])
+    start_steps = ''.join(f'<li><span class="num">{i + 1}</span><div><b>{esc(t)}</b><span>{esc(d)}</span></div></li>'
+                          for i, (t, d) in enumerate(c['steps']))
+    faq = ''.join(f'<details><summary>{esc(q)}{CHEVRON}</summary><p>{esc(ans)}</p></details>' for q, ans in c['faq'])
+
+    alternates = ''.join(f'<link rel="alternate" hreflang="{k}" href="{BASE}{k}/">' for k in LANGS)
+    redirect = '''<script>(function(){var s;try{s=localStorage.getItem('machi-site-language')}catch(e){}var all=['ja','zh-Hans','zh-Hant-TW','zh-Hant-HK','en'];var n=(navigator.language||'ja').toLowerCase();var l=all.indexOf(s)>-1?s:n.indexOf('zh')===0?(n.indexOf('hk')>-1||n.indexOf('mo')>-1?'zh-Hant-HK':n.indexOf('tw')>-1||n.indexOf('hant')>-1?'zh-Hant-TW':'zh-Hans'):n.indexOf('en')===0?'en':'ja';location.replace('./'+l+'/'+location.hash)})();</script>''' if root else ''
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'まち', 'alternateName': 'machi',
+                     'operatingSystem': 'iOS 17.0 or later', 'applicationCategory': 'LifestyleApplication',
+                     'description': c['description'], 'url': BASE + lang + '/', 'downloadUrl': TF, 'softwareVersion': '1.0',
+                     'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'JPY'}}, ensure_ascii=False)
+
+    page = f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
+<title>{esc(c['title'])}</title>
+<meta name="description" content="{esc(c['description'])}">
+<link rel="icon" href="{a}icon.png"><link rel="apple-touch-icon" href="{a}icon.png">
+<link rel="canonical" href="{BASE}{lang}/">{alternates}<link rel="alternate" hreflang="x-default" href="{BASE}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="まち / machi"><meta property="og:title" content="{esc(c['title'])}"><meta property="og:description" content="{esc(c['description'])}"><meta property="og:url" content="{BASE}{lang}/"><meta property="og:image" content="{BASE}assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="{a}style.css">
+<script>document.documentElement.classList.add('js')</script>{redirect}
+<script defer src="{a}site.js"></script>
+<script type="application/ld+json">{ld}</script>
+</head>
+<body data-language="{lang}">
+<a class="skip" href="#main">{esc(c['skip'])}</a>
+<header class="bar"><div class="wrap bar-inner">
+<a class="brand" href="#top"><img src="{a}icon.png" width="32" height="32" alt=""><span>まち</span><small>machi</small></a>
+<nav class="bar-nav" aria-label="{esc(c['nav'][0])}"><a href="#features">{esc(c['nav'][0])}</a><a href="#support">{esc(c['nav'][1])}</a></nav>
+<label class="lang"><span class="visually-hidden">{esc(c['language'])}</span><select id="language">{options}</select></label>
+<a class="bar-cta" href="{TF}">TestFlight</a>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap hero-grid">
+<div class="hero-copy">
+<a class="beta" href="{TF}"><i aria-hidden="true"></i>{esc(c['beta'])}</a>
+<h1>{lines(c['hero'][0] + chr(10) + c['hero'][1])}</h1>
+<p class="lede">{esc(c['intro'])}</p>
+<div class="actions">{join}<a class="quiet" href="#features">{esc(c['explore'])}</a></div>
+<p class="fine">{esc(c['compat'])}</p>
+</div>
+<div class="hero-visual">
+<div class="halo" aria-hidden="true"></div>
+<div class="hero-float" data-depth="-0.05">{phone(shot(0), alt(0), 'hero-phone', eager=True)}</div>
+<div class="hero-chip" data-depth="0.08" aria-hidden="true"><span class="hc-band">ADMIT ONE</span><span class="hc-body"><b>{YEAR}</b><em>{LIVES} LIVES</em></span></div>
+</div>
+</div></section>
+
+<section class="tour" id="features"><div class="wrap">
+<header class="head reveal"><p class="kicker">{esc(c['sectionKicker'])}</p><h2>{lines(c['sectionTitle'])}</h2></header>
+<div class="tour-grid">
+<div class="tour-steps">{steps}</div>
+<div class="tour-stage"><div class="tour-sticky"><div class="device phone stage-phone"><div class="screen">{stage}</div></div><div class="tour-dots" aria-hidden="true">{dots}</div></div></div>
+</div>
+<p class="demo-note">{esc(c['demo'])}</p>
+</div></section>
+
+<section class="recap" id="recap"><div class="wrap recap-grid">
+<div class="recap-copy reveal"><p class="kicker">{esc(c['recapKicker'])}</p><h2>{lines(c['recapTitle'])}</h2><p class="body">{esc(c['recapBody'])}</p>
+<button class="playback" type="button" aria-pressed="false" data-pause="{esc(c['pause'])}" data-play="{esc(c['play'])}"><span class="pb-icon" aria-hidden="true"></span><span class="pb-label">{esc(c['pause'])}</span></button></div>
+<div class="story-wrap reveal"><div class="story" role="img" aria-label="{esc(c['recapAlt'])}">
+<div class="story-bg" aria-hidden="true"></div>
+<div class="story-top" aria-hidden="true"><div class="segments">{segments}</div><p>まち · LIVE REPLAY<span class="x"></span></p></div>
+<div class="story-pages" aria-hidden="true">{story}</div>
+</div></div>
+</div></section>
+
+<section class="stub" id="stub"><div class="wrap stub-grid">
+<div class="ticket-wrap reveal"><div class="ticket" role="img" aria-label="{esc(c['ticketAlt'])}">
+<div class="t-copy" aria-hidden="true">
+<div class="t-face"><p class="t-top"><span>まち · LIVE ARCHIVE</span><span class="mono">{SERIAL}</span></p><p class="t-year">{YEAR}</p><p class="t-lives">{LIVES}<small>LIVES</small></p></div>
+<div class="t-body">
+<div class="t-fields"><p><small>DAYS</small>{DAYS}</p><p><small>VENUES</small>{VENUES}</p><p><small>ARTISTS</small>{ARTISTS}</p></div>
+<p class="t-cap">MONTHLY</p><div class="t-months">{months}</div><p class="t-monthnums"><span>1</span><span>6</span><span>12</span></p>
+<p class="t-dedication">{esc(c['dedication'])}</p>
+<p class="t-print"><span>ISSUED {YEAR}.12.31</span><span>KEEP THIS PART</span></p>
+</div></div>
+<div class="t-stub" aria-hidden="true"><span class="t-admit">ADMIT ONE</span>
+<div class="t-stubbody"><p class="t-top"><span>まち · LIVE ARCHIVE</span><span class="mono">{SERIAL}</span></p><p class="t-period">{YEAR}</p>
+<div class="t-seats"><p><small>DATE</small>03.15–12.21</p><p><small>VENUES</small>{VENUES}</p><p class="fill"><small>LIVES</small>{LIVES}</p></div></div>{barcode()}</div>
+</div></div>
+<div class="stub-copy reveal"><p class="kicker">{esc(c['stubKicker'])}</p><h2>{lines(c['stubTitle'])}</h2><p class="body">{esc(c['stubBody'])}</p><ol class="stub-points">{points}</ol></div>
+</div></section>
+
+<section class="ipad" id="ipad"><div class="wrap">
+<header class="head center reveal"><p class="kicker">{esc(c['ipadKicker'])}</p><h2>{lines(c['ipadTitle'])}</h2><p class="body">{esc(c['ipadBody'])}</p></header>
+<div class="ipad-stage reveal">
+<div class="device tablet"><img src="{a}screens/{lang}-ipad-calendar.jpg" width="1200" height="1600" alt="{esc(c['photoAlt'])} — iPad · {esc(c['tabs'][0])}" loading="lazy" decoding="async"></div>
+{phone(shot(3), alt(3), 'ipad-phone')}
+</div>
+</div></section>
+
+<section class="more"><div class="wrap more-grid">
+<article class="card reveal"><span class="glyph">{ICONS['pen']}</span><h2>{lines(c['personalTitle'])}</h2><p class="body">{esc(c['personalBody'])}</p></article>
+<article class="card reveal"><span class="glyph">{ICONS['sync']}</span><h2>{lines(c['syncTitle'])}</h2><p class="body">{esc(c['syncBody'])}</p><ul class="group">{sync_rows}</ul></article>
+</div></section>
+
+<section class="start" id="download"><div class="wrap start-grid">
+<div class="start-copy reveal"><img class="app-icon" src="{a}icon.png" width="88" height="88" alt="" loading="lazy"><p class="kicker">{esc(c['closingKicker'])}</p><h2>{lines(c['closingTitle'])}</h2><p class="body">{esc(c['closingBody'])}</p><div class="actions">{join}</div><p class="fine">{esc(c['version'])} · {esc(c['compat'])}</p></div>
+<div class="start-steps reveal"><h3>{esc(c['stepsTitle'])}</h3><ol class="group steps">{start_steps}</ol></div>
+</div></section>
+
+<section class="support" id="support"><div class="wrap support-grid">
+<div class="reveal"><h2>{esc(c['supportTitle'])}</h2><ul class="group links"><li><a href="{SUPPORT}">{esc(c['feedbackLink'])}<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="{PRIVACY}#{lang}">{esc(c['privacy'])}<span class="ext" aria-hidden="true">↗</span></a></li></ul></div>
+<div class="group faq reveal">{faq}</div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><p class="foot-top"><span>© 2026 {esc(c['credit'])}</span><a href="{PRIVACY}#{lang}">{esc(c['privacy'])}</a><a href="{SUPPORT}">{esc(c['contact'])}</a></p><p class="data-note">{esc(c['dataNote'])}</p></div></footer>
+</body>
+</html>
+'''
+    out = R if root else R / lang
+    out.mkdir(exist_ok=True)
+    (out / 'index.html').write_text(page)
+
+
+for lang in C:
+    build(lang)
+build('ja', True)
+
+(R / '404.html').write_text('''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>まち — 404</title><style>
+:root{color-scheme:light dark;--bg:#f5f5f2;--ink:#1d1d1f;--muted:#6e6e73;--accent:#c8243f}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0d0f;--ink:#f5f5f7;--muted:#a1a1a6;--accent:#ff6b81}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC",system-ui,sans-serif;text-align:center;padding:24px}
+img{width:72px;height:72px;border-radius:17px}h1{font-size:28px;margin:20px 0 8px}p{color:var(--muted);margin:0 0 28px}
+a{color:var(--accent);font-weight:600;text-decoration:none;border-radius:8px;padding:6px 10px}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style></head><body><main><img src="/machi-web/assets/icon.png" alt=""><h1>まち</h1><p>ページが見つかりません · Page not found</p><a href="/machi-web/">ホームへ · Home →</a></main></body></html>
+''')
+(R / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: ' + BASE + 'sitemap.xml\n')
+(R / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(
+    '<url><loc>' + BASE + l + '/</loc>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{BASE}{k}/"/>' for k in LANGS) + '</url>\n' for l in C) + '</urlset>\n')
+(R / '.nojekyll').touch()
+print('Generated five localized pages and the language-aware entry.')
