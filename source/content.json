@@ -8,7 +8,6 @@
    "できること",
    "使い方・サポート"
   ],
-  "join": "TestFlight で試す",
   "eyebrow": "ライブのある日々に。",
   "hero": [
    "会いに行く日も、",
@@ -53,22 +52,7 @@
   ],
   "closingKicker": "まち v1.0",
   "closingTitle": "次の一日を、\nまちと。",
-  "closingBody": "まち 1.0 を TestFlight で公開中。\nいつものライブに、連れていってください。",
-  "stepsTitle": "はじめかた",
-  "steps": [
-   [
-    "TestFlight を入れる",
-    "App Store から Apple の TestFlight アプリをインストール。"
-   ],
-   [
-    "テストに参加する",
-    "このページの「TestFlight で試す」から、まちを開きます。"
-   ],
-   [
-    "まちをインストール",
-    "TestFlight 内でインストールし、記録を始められます。"
-   ]
-  ],
+  "closingBody": "いつものライブに、連れていってください。",
   "supportTitle": "よくある質問とサポート",
   "faq": [
    [
@@ -88,10 +72,6 @@
     "日本語、簡体中文、繁體中文（台灣・香港）、English に対応。アプリ内の設定から選べます。"
    ],
    [
-    "TestFlight のリンクから参加できません。",
-    "テストの募集状況や定員によって、新しい参加を受け付けない場合があります。TestFlight を更新して再度リンクを開くか、GitHub のサポート窓口をご利用ください。"
-   ],
-   [
     "不具合や要望を送りたい。",
     "TestFlight のフィードバック、または GitHub のサポート窓口をご利用ください。端末名、iOS とまちのバージョン、再現手順があると助かります。"
    ]
@@ -103,9 +83,8 @@
   "skip": "本文へ",
   "photoAlt": "まちのアプリ画面",
   "dataNote": "公演・出演者データ：EVENTERNOTE。写真サービス：AniList・TMDB・一部 YouTube。",
-  "nojs": "TestFlight でまちを試す",
   "feedbackLink": "GitHub でフィードバック",
-  "beta": "TestFlight ベータ公開中",
+  "beta": "TestFlight でベータテスト中",
   "searchTitle": "次の出会いを、\n好きな人から。",
   "searchBody": "出演者や公演名で探して、よく会う出演者から次の公演へ。日付から探したり、フォロー中の出演者の予定を眺めたりもできます。",
   "searchFoot": "出演者・公演を検索 / 日付から探す / フォロー中の公演",
@@ -150,7 +129,6 @@
    "认识まち",
    "使用与支持"
   ],
-  "join": "加入 TestFlight",
   "eyebrow": "献给有演出的日子。",
   "hero": [
    "把每一次相见，",
@@ -195,22 +173,7 @@
   ],
   "closingKicker": "まち v1.0",
   "closingTitle": "下一次相见，\n带上まち。",
-  "closingBody": "まち 1.0 已开放 TestFlight 测试。\n从下一场演出，或最想记住的那一场开始。",
-  "stepsTitle": "三步开始记录",
-  "steps": [
-   [
-    "安装 TestFlight",
-    "在 App Store 下载 Apple 的 TestFlight App。"
-   ],
-   [
-    "加入测试",
-    "点击本页「加入 TestFlight」，打开まち的测试页面。"
-   ],
-   [
-    "安装まち",
-    "在 TestFlight 内安装 App，开始记录自己的演出。"
-   ]
-  ],
+  "closingBody": "从下一场演出，或最想记住的那一场开始。",
   "supportTitle": "常见问题与支持",
   "faq": [
    [
@@ -230,10 +193,6 @@
     "支持日文、简体中文、台湾正体中文、香港繁体中文和英文，可在 App 设置中切换。"
    ],
    [
-    "TestFlight 链接无法加入？",
-    "测试名额或招募状态可能影响加入。请更新 TestFlight 后重试，也可以通过 GitHub 支持入口反馈。"
-   ],
-   [
     "怎样反馈问题或建议？",
     "可以通过 TestFlight 提交反馈，或在 GitHub 支持入口记录问题与建议。提供设备型号、iOS 与 App 版本、复现步骤，会更便于排查。"
    ]
@@ -245,9 +204,8 @@
   "skip": "跳至正文",
   "photoAlt": "まち App 界面",
   "dataNote": "演出与出演者数据：EVENTERNOTE。照片服务：AniList、TMDB 及部分 YouTube。",
-  "nojs": "通过 TestFlight 体验まち",
   "feedbackLink": "反馈问题或建议",
-  "beta": "TestFlight 公测中",
+  "beta": "TestFlight 测试中",
   "searchTitle": "从喜欢的人，\n找到下一次相见。",
   "searchBody": "按出演者或演出名称搜索，从见面最多的出演者找到下一场演出。也可以按日期查找，或看看关注的出演者接下来的日程。",
   "searchFoot": "搜索出演者与演出 / 按日期查找 / 关注出演者的日程",
@@ -287,12 +245,11 @@
   "label": "English",
   "lang": "en",
   "title": "machi — Make room for every live moment",
-  "description": "Your live-event calendar, tickets, notes and memories, together. Discover machi for iPhone and iPad and join the TestFlight beta.",
+  "description": "Your live-event calendar, tickets, notes and memories, together. Discover machi for iPhone and iPad.",
   "nav": [
    "Meet machi",
    "Help & support"
   ],
-  "join": "Join TestFlight",
   "eyebrow": "FOR A LIFE FULL OF LIVE MOMENTS.",
   "hero": [
    "The anticipation.",
@@ -337,22 +294,7 @@
   ],
   "closingKicker": "まち v1.0",
   "closingTitle": "Bring machi\nto the next one.",
-  "closingBody": "machi 1.0 is available on TestFlight.\nStart with your next show—or a night worth remembering.",
-  "stepsTitle": "Three steps to your first record",
-  "steps": [
-   [
-    "Get TestFlight",
-    "Install Apple's TestFlight app from the App Store."
-   ],
-   [
-    "Join the beta",
-    "Use “Join TestFlight” on this page to open the machi invitation."
-   ],
-   [
-    "Install machi",
-    "Install the app in TestFlight and start your event journal."
-   ]
-  ],
+  "closingBody": "Start with your next show—or a night worth remembering.",
   "supportTitle": "Questions & support",
   "faq": [
    [
@@ -372,10 +314,6 @@
     "Japanese, Simplified Chinese, Traditional Chinese for Taiwan and Hong Kong, and English. Choose a language in the app's settings."
    ],
    [
-    "Why can't I join through the TestFlight link?",
-    "Availability and tester limits can affect new invitations. Update TestFlight and try the link again, or use the GitHub support page."
-   ],
-   [
     "How can I send feedback?",
     "Send feedback through TestFlight or report an issue on GitHub. Include your device, iOS and app versions, and the steps to reproduce the issue."
    ]
@@ -387,9 +325,8 @@
   "skip": "Skip to content",
   "photoAlt": "machi app screen",
   "dataNote": "Event & performer data: EVENTERNOTE. Photo services: AniList, TMDB and selected YouTube channels.",
-  "nojs": "Try machi on TestFlight",
   "feedbackLink": "Feedback on GitHub",
-  "beta": "Now in TestFlight beta",
+  "beta": "In TestFlight beta",
   "searchTitle": "Find your\nnext live moment.",
   "searchBody": "Search by performer or event, and start from the artists you see most. Browse by date, or check what the performers you follow have coming up.",
   "searchFoot": "Performer & event search / Browse by date / Following",
@@ -434,7 +371,6 @@
    "認識まち",
    "使用與支援"
   ],
-  "join": "加入 TestFlight",
   "eyebrow": "獻給有演出的日子。",
   "hero": [
    "把每一次相見，",
@@ -479,22 +415,7 @@
   ],
   "closingKicker": "まち v1.0",
   "closingTitle": "下一次相見，\n帶上まち。",
-  "closingBody": "まち 1.0 已開放 TestFlight 測試。\n從下一場演出，或最想記住的那一場開始。",
-  "stepsTitle": "三步開始記錄",
-  "steps": [
-   [
-    "安裝 TestFlight",
-    "在 App Store 下載 Apple 的 TestFlight App。"
-   ],
-   [
-    "加入測試",
-    "點選本頁「加入 TestFlight」，開啟まち的測試頁面。"
-   ],
-   [
-    "安裝まち",
-    "在 TestFlight 內安裝 App，開始記錄自己的演出。"
-   ]
-  ],
+  "closingBody": "從下一場演出，或最想記住的那一場開始。",
   "supportTitle": "常見問題與支援",
   "faq": [
    [
@@ -514,10 +435,6 @@
     "支援日文、簡體中文、台灣正體中文、香港繁體中文和英文，可在 App 設定中切換。"
    ],
    [
-    "TestFlight 連結無法加入？",
-    "測試名額或招募狀態可能影響加入。請更新 TestFlight 後重試，也可以透過 GitHub 支援入口回報。"
-   ],
-   [
     "如何回報問題或建議？",
     "可以透過 TestFlight 提交回饋，或在 GitHub 支援入口記錄問題與建議。提供裝置型號、iOS 與 App 版本、重現步驟，會更便於排查。"
    ]
@@ -529,9 +446,8 @@
   "skip": "跳至主要內容",
   "photoAlt": "まち App 畫面",
   "dataNote": "演出與出演者資料：EVENTERNOTE。照片服務：AniList、TMDB 及部分 YouTube。",
-  "nojs": "透過 TestFlight 體驗まち",
   "feedbackLink": "回報問題或建議",
-  "beta": "TestFlight 公開測試中",
+  "beta": "TestFlight 測試中",
   "searchTitle": "從喜歡的人，\n找到下一次相見。",
   "searchBody": "依出演者或演出名稱搜尋，從見面最多的出演者找到下一場演出。也可以按日期查找，或看看關注的出演者接下來的行程。",
   "searchFoot": "搜尋出演者與演出 / 按日期查找 / 關注出演者的行程",
@@ -576,7 +492,6 @@
    "認識まち",
    "使用與支援"
   ],
-  "join": "加入 TestFlight",
   "eyebrow": "獻給有演出的日子。",
   "hero": [
    "把每一次相見，",
@@ -621,22 +536,7 @@
   ],
   "closingKicker": "まち v1.0",
   "closingTitle": "下一次相見，\n帶上まち。",
-  "closingBody": "まち 1.0 已開放 TestFlight 測試。\n從下一場演出，或最想記住的那一場開始。",
-  "stepsTitle": "三步開始記錄",
-  "steps": [
-   [
-    "安裝 TestFlight",
-    "在 App Store 下載 Apple 的 TestFlight App。"
-   ],
-   [
-    "加入測試",
-    "點按本頁「加入 TestFlight」，開啟まち的測試頁面。"
-   ],
-   [
-    "安裝まち",
-    "在 TestFlight 內安裝 App，開始記錄自己的演出。"
-   ]
-  ],
+  "closingBody": "從下一場演出，或最想記住的那一場開始。",
   "supportTitle": "常見問題與支援",
   "faq": [
    [
@@ -656,10 +556,6 @@
     "支援日文、簡體中文、台灣正體中文、香港繁體中文和英文，可在 App 設定中切換。"
    ],
    [
-    "TestFlight 連結無法加入？",
-    "測試名額或招募狀態可能影響加入。請更新 TestFlight 後重試，也可以透過 GitHub 支援入口回報。"
-   ],
-   [
     "如何反映問題或建議？",
     "可以透過 TestFlight 提交意見，或在 GitHub 支援入口記錄問題與建議。提供裝置型號、iOS 與 App 版本、重現步驟，會更便於排查。"
    ]
@@ -671,9 +567,8 @@
   "skip": "跳至主要內容",
   "photoAlt": "まち App 畫面",
   "dataNote": "演出與出演者資料：EVENTERNOTE。照片服務：AniList、TMDB 及部分 YouTube。",
-  "nojs": "透過 TestFlight 體驗まち",
   "feedbackLink": "回報問題或建議",
-  "beta": "TestFlight 公開測試中",
+  "beta": "TestFlight 測試中",
   "searchTitle": "從喜歡的人，\n找到下一次相見。",
   "searchBody": "按出演者或演出名稱搜尋，從見面最多的出演者找到下一場演出。也可以按日期查找，或看看關注的出演者接下來的日程。",
   "searchFoot": "搜尋出演者與演出 / 按日期查找 / 關注出演者的日程",

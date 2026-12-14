@@ -10,7 +10,6 @@ import pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 C = json.loads((R / 'source/content.json').read_text())
 BASE = 'https://akisui.github.io/machi-web/'
-TF = 'https://testflight.apple.com/join/vRaaadNM'
 PRIVACY = 'https://akisui.github.io/machi-privacy/'
 SUPPORT = 'https://github.com/Akisui/machi-web/issues'
 LANGS = {'ja': '日本語', 'zh-Hans': '简体中文', 'zh-Hant-TW': '正體中文（台灣）', 'zh-Hant-HK': '繁體中文（香港）', 'en': 'English'}
@@ -21,6 +20,7 @@ YEAR, LIVES, DAYS, VENUES, ARTISTS = 2025, 8, 8, 5, 4
 MONTHLY = [0, 0, 1, 0, 1, 0, 2, 1, 2, 0, 0, 1]
 SERIAL = f'No.{YEAR}-{LIVES:03d}-{DAYS:03d}'
 
+ARROW_DOWN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CHEVRON = '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -63,7 +63,6 @@ def build(lang, root=False):
     a = 'assets/' if root else '../assets/'
     shot = lambda n: f'{a}screens/{lang}-{n + 1:02d}-{SCREENS[n]}.jpg'
     alt = lambda n: f'{c["photoAlt"]} — {c["tabs"][n]}'
-    join = f'<a class="button" href="{TF}">{esc(c["join"])}{ARROW}</a>'
     options = ''.join(f'<option value="{k}"{" selected" if k == lang else ""}>{v}</option>' for k, v in LANGS.items())
 
     # Feature tour: one step per tab, with the phone that follows them on wide screens.
@@ -102,15 +101,13 @@ def build(lang, root=False):
     points = ''.join(f'<li><b>{esc(t)}</b><span>{esc(d)}</span></li>' for t, d in c['stubPoints'])
 
     sync_rows = ''.join(f'<li><span class="tick">{CHECK}</span>{esc(x)}</li>' for x in c['syncPills'])
-    start_steps = ''.join(f'<li><span class="num">{i + 1}</span><div><b>{esc(t)}</b><span>{esc(d)}</span></div></li>'
-                          for i, (t, d) in enumerate(c['steps']))
     faq = ''.join(f'<details><summary>{esc(q)}{CHEVRON}</summary><p>{esc(ans)}</p></details>' for q, ans in c['faq'])
 
     alternates = ''.join(f'<link rel="alternate" hreflang="{k}" href="{BASE}{k}/">' for k in LANGS)
     redirect = '''<script>(function(){var s;try{s=localStorage.getItem('machi-site-language')}catch(e){}var all=['ja','zh-Hans','zh-Hant-TW','zh-Hant-HK','en'];var n=(navigator.language||'ja').toLowerCase();var l=all.indexOf(s)>-1?s:n.indexOf('zh')===0?(n.indexOf('hk')>-1||n.indexOf('mo')>-1?'zh-Hant-HK':n.indexOf('tw')>-1||n.indexOf('hant')>-1?'zh-Hant-TW':'zh-Hans'):n.indexOf('en')===0?'en':'ja';location.replace('./'+l+'/'+location.hash)})();</script>''' if root else ''
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'まち', 'alternateName': 'machi',
                      'operatingSystem': 'iOS 17.0 or later', 'applicationCategory': 'LifestyleApplication',
-                     'description': c['description'], 'url': BASE + lang + '/', 'downloadUrl': TF, 'softwareVersion': '1.0',
+                     'description': c['description'], 'url': BASE + lang + '/', 'softwareVersion': '1.0',
                      'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'JPY'}}, ensure_ascii=False)
 
     page = f'''<!doctype html>
@@ -137,15 +134,14 @@ def build(lang, root=False):
 <a class="brand" href="#top"><img src="{a}icon.png" width="32" height="32" alt=""><span>まち</span><small>machi</small></a>
 <nav class="bar-nav" aria-label="{esc(c['nav'][0])}"><a href="#features">{esc(c['nav'][0])}</a><a href="#support">{esc(c['nav'][1])}</a></nav>
 <label class="lang"><span class="visually-hidden">{esc(c['language'])}</span><select id="language">{options}</select></label>
-<a class="bar-cta" href="{TF}">TestFlight</a>
 </div></header>
 <main id="main">
 <section class="hero" id="top"><div class="wrap hero-grid">
 <div class="hero-copy">
-<a class="beta" href="{TF}"><i aria-hidden="true"></i>{esc(c['beta'])}</a>
+<p class="beta"><i aria-hidden="true"></i>{esc(c['beta'])}</p>
 <h1>{lines(c['hero'][0] + chr(10) + c['hero'][1])}</h1>
 <p class="lede">{esc(c['intro'])}</p>
-<div class="actions">{join}<a class="quiet" href="#features">{esc(c['explore'])}</a></div>
+<div class="actions"><a class="button" href="#features">{esc(c['explore'])}{ARROW_DOWN}</a></div>
 <p class="fine">{esc(c['compat'])}</p>
 </div>
 <div class="hero-visual">
@@ -204,9 +200,8 @@ def build(lang, root=False):
 <article class="card reveal"><span class="glyph">{ICONS['sync']}</span><h2>{lines(c['syncTitle'])}</h2><p class="body">{esc(c['syncBody'])}</p><ul class="group">{sync_rows}</ul></article>
 </div></section>
 
-<section class="start" id="download"><div class="wrap start-grid">
-<div class="start-copy reveal"><img class="app-icon" src="{a}icon.png" width="88" height="88" alt="" loading="lazy"><p class="kicker">{esc(c['closingKicker'])}</p><h2>{lines(c['closingTitle'])}</h2><p class="body">{esc(c['closingBody'])}</p><div class="actions">{join}</div><p class="fine">{esc(c['version'])} · {esc(c['compat'])}</p></div>
-<div class="start-steps reveal"><h3>{esc(c['stepsTitle'])}</h3><ol class="group steps">{start_steps}</ol></div>
+<section class="start" id="download"><div class="wrap">
+<div class="start-copy reveal"><img class="app-icon" src="{a}icon.png" width="88" height="88" alt="" loading="lazy"><p class="kicker">{esc(c['closingKicker'])}</p><h2>{lines(c['closingTitle'])}</h2><p class="body">{esc(c['closingBody'])}</p><p class="fine">{esc(c['beta'])} · {esc(c['version'])}</p><p class="fine">{esc(c['compat'])}</p></div>
 </div></section>
 
 <section class="support" id="support"><div class="wrap support-grid">
