@@ -64,8 +64,9 @@ h2{font-size:clamp(30px,4.2vw,52px);line-height:1.2}
 .button svg{width:18px;height:18px;transition:transform .25s var(--ease)}
 .button:hover{background:var(--accent-fill-hover);transform:translateY(-1px)}
 .button:hover svg{transform:translateX(3px)}
-.hero .button:hover svg{transform:translateY(2px)}
 .button:active{transform:scale(.98)}
+.button[aria-disabled],.bar-cta[aria-disabled]{cursor:default}
+.start-copy .actions{justify-content:center}
 .quiet{color:var(--accent-ink);font-weight:600;font-size:16px;padding:6px 2px}
 .quiet:hover{text-decoration:underline;text-underline-offset:5px}
 .actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:32px}
@@ -356,7 +357,7 @@ small{display:block}
   .lang select{max-width:118px;padding-left:12px}
   .actions{gap:12px 20px}
   .button{width:100%;justify-content:center}
-  .hero .actions .button{width:auto}
+  .start .actions .button,.hero .actions .button{width:auto}
   .r-count{font-size:96px}
 }
 @media (max-width:380px){
