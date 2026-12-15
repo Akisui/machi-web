@@ -55,8 +55,8 @@ def barcode():
 
 def phone(src, alt, cls='', eager=False):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<div class="device phone {cls}"><img src="{src}" width="880" height="1912" alt="{esc(alt)}" '
-            f'{load} decoding="async"></div>')
+    return (f'<div class="device phone {cls}"><div class="glass"><img src="{src}" width="880" height="1912" alt="{esc(alt)}" '
+            f'{load} decoding="async"></div></div>')
 
 
 def build(lang, root=False):
@@ -161,7 +161,7 @@ def build(lang, root=False):
 <header class="head reveal"><p class="kicker">{esc(c['sectionKicker'])}</p><h2>{lines(c['sectionTitle'])}</h2></header>
 <div class="tour-grid">
 <div class="tour-steps">{steps}</div>
-<div class="tour-stage"><div class="tour-sticky"><div class="device phone stage-phone"><div class="screen">{stage}</div></div><div class="tour-dots" aria-hidden="true">{dots}</div></div></div>
+<div class="tour-stage"><div class="tour-sticky"><div class="device phone stage-phone"><div class="glass"><div class="screen">{stage}</div></div></div><div class="tour-dots" aria-hidden="true">{dots}</div></div></div>
 </div>
 <p class="demo-note">{esc(c['demo'])}</p>
 </div></section>
@@ -196,7 +196,7 @@ def build(lang, root=False):
 <section class="ipad" id="ipad"><div class="wrap">
 <header class="head center reveal"><p class="kicker">{esc(c['ipadKicker'])}</p><h2>{lines(c['ipadTitle'])}</h2><p class="body">{esc(c['ipadBody'])}</p></header>
 <div class="ipad-stage reveal">
-<div class="device tablet"><img src="{a}screens/{lang}-ipad-calendar.jpg" width="1200" height="1600" alt="{esc(c['photoAlt'])} — iPad · {esc(c['tabs'][0])}" loading="lazy" decoding="async"></div>
+<div class="device tablet"><div class="glass"><img src="{a}screens/{lang}-ipad-calendar.jpg" width="1200" height="1600" alt="{esc(c['photoAlt'])} — iPad · {esc(c['tabs'][0])}" loading="lazy" decoding="async"></div></div>
 {phone(shot(3), alt(3), 'ipad-phone')}
 </div>
 </div></section>
