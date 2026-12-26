@@ -169,11 +169,11 @@ def build(lang, root=False):
 <section class="recap" id="recap"><div class="wrap recap-grid">
 <div class="recap-copy reveal"><p class="kicker">{esc(c['recapKicker'])}</p><h2>{lines(c['recapTitle'])}</h2><p class="body">{esc(c['recapBody'])}</p>
 <button class="playback" type="button" aria-pressed="false" data-pause="{esc(c['pause'])}" data-play="{esc(c['play'])}"><span class="pb-icon" aria-hidden="true"></span><span class="pb-label">{esc(c['pause'])}</span></button></div>
-<div class="story-wrap reveal"><div class="story" role="img" aria-label="{esc(c['recapAlt'])}">
+<div class="story-wrap reveal"><div class="device phone"><div class="glass"><div class="story" role="img" aria-label="{esc(c['recapAlt'])}">
 <div class="story-bg" aria-hidden="true"></div>
 <div class="story-top" aria-hidden="true"><div class="segments">{segments}</div><p>まち · LIVE REPLAY<span class="x"></span></p></div>
 <div class="story-pages" aria-hidden="true">{story}</div>
-</div></div>
+</div></div></div></div>
 </div></section>
 
 <section class="stub" id="stub"><div class="wrap stub-grid">
