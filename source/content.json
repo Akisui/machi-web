@@ -20,14 +20,14 @@
   "tabs": [
    "予定",
    "チケット",
-   "足跡",
-   "検索"
+   "検索",
+   "足跡"
   ],
   "caps": [
    "楽しみな日が、ひと目で。",
    "これからも、これまでの一枚も。",
-   "好きが重なった、一年。",
-   "次の出会いを探しに。"
+   "次の出会いを探しに。",
+   "好きが重なった、一年。"
   ],
   "demo": "アプリの実画面です。参加状況はデモ用の記録です。",
   "sectionKicker": "A PLACE FOR EVERY LIVE",
@@ -42,7 +42,7 @@
   "archiveBody": "よく会った出演者、通った会場、ライブのある週。足跡を一年ごとに振り返れます。",
   "archiveFoot": "年間の足跡 / 出演者・会場ランキング / 週ごとの足跡",
   "personalTitle": "自分の記録だから、\n自分らしく。",
-  "personalBody": "感想を手記に。お気に入りの写真をポスターに。出演者の写真や表示順も、プロフィールも、好きな形に整えられます。",
+  "personalBody": "感想は手記に、かかった費用は公演ごとに。お気に入りの写真をポスターに。出演者の写真や表示順も、プロフィールも、好きな形に整えられます。",
   "syncTitle": "これまでの記録も、\nこれからの予定も。",
   "syncBody": "EVENTERNOTE アカウントをつないで、過去の参加記録を手軽に取り込み、その後の参加記録やフォローも同期。自分で追加した公演、写真、プロフィールなどは iCloud で自分のデバイス間に引き継げます。",
   "syncPills": [
@@ -144,14 +144,14 @@
   "tabs": [
    "日程",
    "票夹",
-   "足迹",
-   "搜索"
+   "搜索",
+   "足迹"
   ],
   "caps": [
    "有期待的日子，一眼看见。",
    "从未来的期待，到过去的回忆。",
-   "每一次相见，都留下足迹。",
-   "从喜欢的人，找到下一场演出。"
+   "从喜欢的人，找到下一场演出。",
+   "每一次相见，都留下足迹。"
   ],
   "demo": "真实 App 界面，参加状态为演示记录。",
   "sectionKicker": "A PLACE FOR EVERY LIVE",
@@ -166,7 +166,7 @@
   "archiveBody": "见面最多的出演者、熟悉的会场、有演出的每一周。按年份回顾自己的足迹。",
   "archiveFoot": "年度足迹 / 出演者与会场排名 / 每周足迹",
   "personalTitle": "自己的现场，\n当然要有自己的样子。",
-  "personalBody": "把感想写进手记，用喜欢的照片作海报。出演者头像、显示顺序，以及个人头像与签名，都可以按喜好调整。",
+  "personalBody": "把感想写进手记，给每一场记下开销，用喜欢的照片作海报。出演者头像、显示顺序，以及个人头像与签名，都可以按喜好调整。",
   "syncTitle": "从过去的现场，\n同步到下一次相见。",
   "syncBody": "连接 EVENTERNOTE 账号，轻松导入过去的参加记录，让之后的参加记录和关注保持同步。自定义演出、照片、个人资料等内容，可以通过 iCloud 同步到自己的其他设备。",
   "syncPills": [
@@ -266,16 +266,16 @@
   "compat": "Completely free · No purchases or subscriptions / iPhone & iPad / iOS 17 or later",
   "version": "v1.0 · Ready Steady Go!",
   "tabs": [
-   "Calendar",
+   "Schedule",
    "Tickets",
-   "Memories",
-   "Search"
+   "Search",
+   "Memories"
   ],
   "caps": [
    "Something to look forward to.",
    "From looking ahead to looking back.",
-   "A year of showing up for what you love.",
-   "Start with a favorite. Find your next show."
+   "Start with a favorite. Find your next show.",
+   "A year of showing up for what you love."
   ],
   "demo": "Actual app screens. Attendance is shown with demo records.",
   "sectionKicker": "A PLACE FOR EVERY LIVE",
@@ -290,7 +290,7 @@
   "archiveBody": "The performers you saw most. The venues you kept returning to. The weeks with a show. Look back on each year of live events.",
   "archiveFoot": "Yearly memories / Rankings / Weekly map",
   "personalTitle": "Your memories.\nYour own little details.",
-  "personalBody": "Write a note after the show. Pick your own poster. Adjust performer photos and their order, and make your profile feel like you.",
+  "personalBody": "Write a note after the show and keep track of what it cost. Pick your own poster. Adjust performer photos and their order, and make your profile feel like you.",
   "syncTitle": "Bring your history.\nKeep it in sync.",
   "syncBody": "Connect your EVENTERNOTE account to easily import your past attendance records and keep attendance and follows in sync. Use iCloud to sync your custom events, photos, profile and other personal data across your own devices.",
   "syncPills": [
@@ -305,7 +305,7 @@
   "faq": [
    [
     "Can I connect EVENTERNOTE?",
-    "Yes. Connect your EVENTERNOTE account under My Page → Data sync to import past attendance records and follows, then sync subsequent changes. You can configure iCloud sync separately on the same page."
+    "Yes. Connect your EVENTERNOTE account under Profile → Data Sync to import past attendance records and follows, then sync subsequent changes. You can configure iCloud sync separately on the same page."
    ],
    [
     "Where do event details and photos come from?",
@@ -313,7 +313,7 @@
    ],
    [
     "Do I need a TMDB API key?",
-    "Not for the core features. To use TMDB performer photos, add your own API key under My Page → Settings → Photo services."
+    "Not for the core features. To use TMDB performer photos, add your own API key under Profile → Settings → Photo service."
    ],
    [
     "Which languages are supported?",
@@ -375,7 +375,7 @@
   "label": "正體中文（台灣）",
   "lang": "zh-Hant-TW",
   "title": "まち — 收藏每一次相見",
-  "description": "行程、票夾、手記與足跡。まち是一款記錄演出與回憶的 iPhone、iPad App，支援 iCloud 與 EVENTERNOTE 同步。",
+  "description": "日程、票夾、手記與足跡。まち是一款記錄演出與回憶的 iPhone、iPad App，支援 iCloud 與 EVENTERNOTE 同步。",
   "nav": [
    "認識まち",
    "使用與支援"
@@ -390,16 +390,16 @@
   "compat": "完全免費 · 無 App 內購買 · 無訂閱 / iPhone 與 iPad / iOS 17 以上版本",
   "version": "v1.0 · Ready Steady Go!",
   "tabs": [
-   "行程",
+   "日程",
    "票夾",
-   "足跡",
-   "搜尋"
+   "搜尋",
+   "足跡"
   ],
   "caps": [
    "有期待的日子，一眼看見。",
    "從未來的期待，到過去的回憶。",
-   "每一次相見，都留下足跡。",
-   "從喜歡的人，找到下一場演出。"
+   "從喜歡的人，找到下一場演出。",
+   "每一次相見，都留下足跡。"
   ],
   "demo": "實際 App 畫面，參加狀態為示範紀錄。",
   "sectionKicker": "A PLACE FOR EVERY LIVE",
@@ -414,7 +414,7 @@
   "archiveBody": "見面最多的出演者、熟悉的場地、有演出的每一週。按年份回顧自己的足跡。",
   "archiveFoot": "年度足跡 / 出演者與場地排名 / 每週足跡",
   "personalTitle": "自己的現場，\n當然要有自己的樣子。",
-  "personalBody": "把感想寫進手記，用喜歡的照片作海報。出演者照片、顯示順序，以及個人大頭貼與簽名，都可以按喜好調整。",
+  "personalBody": "把感想寫進手記，為每一場記下開銷，用喜歡的照片作海報。出演者照片、顯示順序，以及個人大頭貼與簽名，都可以按喜好調整。",
   "syncTitle": "從過去的現場，\n同步到下一次相見。",
   "syncBody": "連結 EVENTERNOTE 帳號，輕鬆匯入過去的參加紀錄，讓之後的參加紀錄和關注保持同步。自訂演出、照片、個人資料等內容，可以透過 iCloud 同步到自己的其他裝置。",
   "syncPills": [
@@ -459,7 +459,7 @@
   "beta": "TestFlight 測試中",
   "searchTitle": "從喜歡的人，\n找到下一次相見。",
   "searchBody": "依出演者或演出名稱搜尋，從見面最多的出演者找到下一場演出。也可以按日期查找，或看看關注的出演者接下來的行程。",
-  "searchFoot": "搜尋出演者與演出 / 按日期查找 / 關注出演者的行程",
+  "searchFoot": "搜尋出演者與演出 / 依日期尋找 / 關注出演者的行程",
   "recapKicker": "YEAR IN REVIEW",
   "recapTitle": "把這一年，\n再走一遍。",
   "recapBody": "去了幾場現場、見面最多的出演者、熟悉的場地，最後是每一場演出的片尾名單。像翻頁一樣，重溫這一年。",
@@ -516,14 +516,14 @@
   "tabs": [
    "日程",
    "票夾",
-   "足跡",
-   "搜尋"
+   "搜尋",
+   "足跡"
   ],
   "caps": [
    "有期待的日子，一眼看見。",
    "從未來的期待，到過去的回憶。",
-   "每一次相見，都留下足跡。",
-   "從喜歡的人，找到下一場演出。"
+   "從喜歡的人，找到下一場演出。",
+   "每一次相見，都留下足跡。"
   ],
   "demo": "實際 App 畫面，參加狀態為示範記錄。",
   "sectionKicker": "A PLACE FOR EVERY LIVE",
@@ -538,7 +538,7 @@
   "archiveBody": "見面最多的出演者、熟悉的場地、有演出的每一周。按年份回顧自己的足跡。",
   "archiveFoot": "年度足跡 / 出演者與場地排名 / 每周足跡",
   "personalTitle": "自己的現場，\n當然要有自己的樣子。",
-  "personalBody": "把感想寫進手記，用喜歡的照片作海報。出演者照片、顯示順序，以及個人頭像與簽名，都可以按喜好調整。",
+  "personalBody": "把感想寫進手記，為每一場記下開銷，用喜歡的照片作海報。出演者照片、顯示順序，以及個人頭像與簽名，都可以按喜好調整。",
   "syncTitle": "從過去的現場，\n同步到下一次相見。",
   "syncBody": "連結 EVENTERNOTE 帳戶，輕鬆匯入過去的參加記錄，讓之後的參加記錄和關注保持同步。自訂演出、照片、個人資料等內容，可以透過 iCloud 同步到自己的其他裝置。",
   "syncPills": [
@@ -561,7 +561,7 @@
    ],
    [
     "必須新增 TMDB Key 嗎？",
-    "使用基本功能毋須新增。若需要 TMDB 的出演者照片，可在「我的 → 設定 → 照片服務」填寫自己的 API key。"
+    "使用基本功能毋須新增。若需要 TMDB 的出演者照片，可在「我的 → 設定 → 相片服務」填寫自己的 API key。"
    ],
    [
     "支援哪些語言？",
@@ -583,7 +583,7 @@
   "beta": "TestFlight 測試中",
   "searchTitle": "從喜歡的人，\n找到下一次相見。",
   "searchBody": "按出演者或演出名稱搜尋，從見面最多的出演者找到下一場演出。也可以按日期查找，或看看關注的出演者接下來的日程。",
-  "searchFoot": "搜尋出演者與演出 / 按日期查找 / 關注出演者的日程",
+  "searchFoot": "搜尋出演者與演出 / 按日期尋找 / 關注出演者的日程",
   "recapKicker": "YEAR IN REVIEW",
   "recapTitle": "把這一年，\n再走一遍。",
   "recapBody": "去了幾場現場、見面最多的出演者、熟悉的場地，最後是每一場演出的片尾名單。像翻頁一樣，重溫這一年。",

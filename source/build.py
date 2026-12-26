@@ -13,7 +13,7 @@ BASE = 'https://akisui.github.io/machi-web/'
 PRIVACY = 'https://akisui.github.io/machi-privacy/'
 SUPPORT = 'https://github.com/Akisui/machi-web/issues'
 LANGS = {'ja': '日本語', 'zh-Hans': '简体中文', 'zh-Hant-TW': '正體中文（台灣）', 'zh-Hant-HK': '繁體中文（香港）', 'en': 'English'}
-SCREENS = ['calendar', 'wallet', 'archive', 'search']
+SCREENS = ['calendar', 'wallet', 'search', 'archive']
 
 # Demo figures for the year-in-review and ticket illustrations: the demo library's 2026,
 # as the app shows it on 2026-12-15.
@@ -72,8 +72,8 @@ def build(lang, root=False):
     tour_copy = [
         (c['calendarTitle'], c['calendarBody'], c['calendarFoot']),
         (c['walletTitle'], c['walletBody'], c['walletFoot']),
-        (c['archiveTitle'], c['archiveBody'], c['archiveFoot']),
         (c['searchTitle'], c['searchBody'], c['searchFoot']),
+        (c['archiveTitle'], c['archiveBody'], c['archiveFoot']),
     ]
     steps = ''.join(
         f'<article class="tour-step reveal" data-step="{i}"><p class="step-tag"><span>{i + 1:02d}</span>{esc(c["tabs"][i])}</p>'
@@ -197,7 +197,7 @@ def build(lang, root=False):
 <header class="head center reveal"><p class="kicker">{esc(c['ipadKicker'])}</p><h2>{lines(c['ipadTitle'])}</h2><p class="body">{esc(c['ipadBody'])}</p></header>
 <div class="ipad-stage reveal">
 <div class="device tablet"><div class="glass"><img src="{a}screens/{lang}-ipad-calendar.jpg" width="1200" height="1600" alt="{esc(c['photoAlt'])} — iPad · {esc(c['tabs'][0])}" loading="lazy" decoding="async"></div></div>
-{phone(shot(3), alt(3), 'ipad-phone')}
+{phone(shot(2), alt(2), 'ipad-phone')}
 </div>
 </div></section>
 

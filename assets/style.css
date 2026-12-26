@@ -177,8 +177,8 @@ h1 .ln:last-child{color:var(--accent-ink)}
 .segments i.run b{animation:fill var(--dur,4.5s) linear forwards}
 .story.paused .segments i.run b,.story.idle .segments i.run b{animation-play-state:paused}
 .story-top p{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-family:var(--rounded);font-size:11px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.8)}
-.x{position:relative;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.16)}
-.x::before,.x::after{content:"";position:absolute;left:7px;top:11px;width:10px;height:1.6px;background:#fff;transform:rotate(45deg)}
+.x{position:relative;width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.1));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.4),0 2px 8px rgba(0,0,0,.2)}
+.x::before,.x::after{content:"";position:absolute;left:8px;top:12px;width:10px;height:1.6px;background:#fff;transform:rotate(45deg)}
 .x::after{transform:rotate(-45deg)}
 .r-page{position:absolute;inset:0;padding:0 26px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(-10px);transition:opacity .25s ease,transform .3s ease;pointer-events:none}
 .r-page.on{opacity:1;transform:none;transition:opacity .5s ease .22s,transform .6s var(--ease) .22s}
