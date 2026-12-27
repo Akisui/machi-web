@@ -255,12 +255,13 @@ small{display:block}
 
 /* iPad */
 .ipad{padding:clamp(72px,10vw,140px) 0;background:linear-gradient(var(--bg),var(--surface) 60%,var(--bg))}
+.head.center .body{text-wrap:balance}
 .ipad-stage{position:relative;width:min(720px,100%);margin:clamp(40px,6vw,72px) auto 0;padding-right:9%}
 .ipad-stage .tablet{width:100%}
 .ipad-phone{position:absolute;right:0;bottom:-6%;width:24%;box-shadow:inset 0 0 0 1px var(--metal-edge),0 10px 24px -12px rgba(0,0,0,.45);transition:transform 1.1s var(--ease) .2s}
 .js .ipad-stage.reveal{opacity:1;transform:none}
 .js .ipad-stage .tablet{opacity:0;transform:translateY(48px) scale(.97);transition:opacity .9s ease,transform 1.1s var(--ease)}
-.js .ipad-stage .ipad-phone{opacity:0;transform:translate(24px,64px);transition:opacity .9s ease .25s,transform 1.2s var(--ease) .25s}
+.js .ipad-stage .ipad-phone{opacity:0;transform:translate(0,64px);transition:opacity .9s ease .25s,transform 1.2s var(--ease) .25s}
 .js .ipad-stage.in .tablet,.js .ipad-stage.in .ipad-phone{opacity:1;transform:none}
 
 /* Personal and sync cards */

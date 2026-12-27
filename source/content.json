@@ -120,7 +120,7 @@
   "ticketAlt": "まちの年間の半券（デモ表示）",
   "ipadKicker": "iPhone & iPad",
   "ipadTitle": "iPad でも、\nゆったりと。",
-  "ipadBody": "大きな画面に合わせたレイアウトで、カレンダーも足跡も広々と。サイドバーから、いつでも切り替えられます。",
+  "ipadBody": "大きな画面に合わせたレイアウトで、カレンダーも足跡も広々と。",
   "join": "TestFlight で試す"
  },
  "zh-Hans": {
@@ -244,7 +244,7 @@
   "ticketAlt": "まち年度票根（演示）",
   "ipadKicker": "iPhone & iPad",
   "ipadTitle": "在 iPad 上，\n更舒展。",
-  "ipadBody": "为大屏幕重新排布的界面，日历和足迹都更开阔。侧边栏随时切换。",
+  "ipadBody": "为大屏幕重新排布的界面，日历和足迹都更开阔。",
   "join": "加入 TestFlight"
  },
  "en": {
@@ -368,7 +368,7 @@
   "ticketAlt": "machi annual ticket stub (demo)",
   "ipadKicker": "iPhone & iPad",
   "ipadTitle": "Room to spread out\non iPad.",
-  "ipadBody": "Layouts made for the larger screen give the calendar and your memories room to breathe. Switch sections from the sidebar.",
+  "ipadBody": "Layouts made for the larger screen give the calendar and your memories room to breathe.",
   "join": "Join TestFlight"
  },
  "zh-Hant-TW": {
@@ -492,7 +492,7 @@
   "ticketAlt": "まち年度票根（示範）",
   "ipadKicker": "iPhone & iPad",
   "ipadTitle": "在 iPad 上，\n更舒展。",
-  "ipadBody": "為大螢幕重新編排的介面，月曆和足跡都更開闊。側邊欄隨時切換。",
+  "ipadBody": "為大螢幕重新編排的介面，月曆和足跡都更開闊。",
   "join": "加入 TestFlight"
  },
  "zh-Hant-HK": {
@@ -616,7 +616,7 @@
   "ticketAlt": "まち年度票根（示範）",
   "ipadKicker": "iPhone & iPad",
   "ipadTitle": "在 iPad 上，\n更舒展。",
-  "ipadBody": "為大屏幕重新編排的介面，月曆和足跡都更開闊。側邊欄隨時切換。",
+  "ipadBody": "為大屏幕重新編排的介面，月曆和足跡都更開闊。",
   "join": "加入 TestFlight"
  }
 }

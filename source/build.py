@@ -125,7 +125,7 @@ def build(lang, root=False):
 <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
 <title>{esc(c['title'])}</title>
 <meta name="description" content="{esc(c['description'])}">
-<link rel="icon" href="{a}icon.png"><link rel="apple-touch-icon" href="{a}icon.png">
+<link rel="icon" href="{a}icon.png"><link rel="apple-touch-icon" href="{a}apple-touch-icon.png">
 <link rel="canonical" href="{BASE}{lang}/">{alternates}<link rel="alternate" hreflang="x-default" href="{BASE}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="まち / machi"><meta property="og:title" content="{esc(c['title'])}"><meta property="og:description" content="{esc(c['description'])}"><meta property="og:url" content="{BASE}{lang}/"><meta property="og:image" content="{BASE}assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{a}style.css">
@@ -136,7 +136,7 @@ def build(lang, root=False):
 <body data-language="{lang}">
 <a class="skip" href="#main">{esc(c['skip'])}</a>
 <header class="bar"><div class="wrap bar-inner">
-<a class="brand" href="#top"><img src="{a}icon.png" width="32" height="32" alt=""><span>まち</span><small>machi</small></a>
+<a class="brand" href="#top"><picture><source srcset="{a}icon-dark.png" media="(prefers-color-scheme: dark)"><img src="{a}icon.png" width="32" height="32" alt=""></picture><span>まち</span><small>machi</small></a>
 <nav class="bar-nav" aria-label="{esc(c['nav'][0])}"><a href="#features">{esc(c['nav'][0])}</a><a href="#support">{esc(c['nav'][1])}</a></nav>
 <label class="lang"><span class="visually-hidden">{esc(c['language'])}</span><select id="language">{options}</select></label>
 <a class="bar-cta" aria-disabled="true">TestFlight</a>
@@ -207,7 +207,7 @@ def build(lang, root=False):
 </div></section>
 
 <section class="start" id="download"><div class="wrap">
-<div class="start-copy reveal"><img class="app-icon" src="{a}icon.png" width="88" height="88" alt="" loading="lazy"><p class="kicker">{esc(c['closingKicker'])}</p><h2>{lines(c['closingTitle'])}</h2><p class="body">{esc(c['closingBody'])}</p><div class="actions">{join}</div><p class="fine">{esc(c['beta'])} · {esc(c['version'])}</p><p class="fine">{esc(c['compat'])}</p></div>
+<div class="start-copy reveal"><picture><source srcset="{a}icon-dark.png" media="(prefers-color-scheme: dark)"><img class="app-icon" src="{a}icon.png" width="88" height="88" alt="" loading="lazy"></picture><p class="kicker">{esc(c['closingKicker'])}</p><h2>{lines(c['closingTitle'])}</h2><p class="body">{esc(c['closingBody'])}</p><div class="actions">{join}</div><p class="fine">{esc(c['beta'])} · {esc(c['version'])}</p><p class="fine">{esc(c['compat'])}</p></div>
 </div></section>
 
 <section class="support" id="support"><div class="wrap support-grid">
